@@ -1,0 +1,37 @@
+name: Build Aerial Lite for PPTV 4.4
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - pptv-lite-44
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Build Lite APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :lite:assembleRelease --no-daemon
+
+      - name: Upload Lite APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: aerial-lite-pptv44
+          path: lite/build/outputs/apk/release/*.apk
+          if-no-files-found: error
