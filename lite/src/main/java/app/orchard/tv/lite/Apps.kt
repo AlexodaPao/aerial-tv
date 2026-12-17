@@ -73,6 +73,13 @@ object AppCatalog {
         ComponentName("com.xiaomi.mitv.shop", "com.xiaomi.mitv.shop.ShopHomeActivity"), // 电视商城, MiTV-MFFU0 (see the full app's entry)
         ComponentName("com.baofengtv.tvplayer", "com.baofengtv.tvplayer.MainActivity"), // Baofeng AML_T962 live TV, #1378
         ComponentName("com.bftv.fui.biu", "com.bftv.fui.biu.views.activity.FRowActivity"), // Baofeng AML_T962 inputs bar, #1378
+        // PPTV 4.4.4 (cv6a638): its source app declares MAIN but no launcher category, so the
+        // category query above never sees it. The hardware source key and Aerial's control center
+        // both open this activity; AppEntry's explicit component starts it directly.
+        ComponentName("com.pptv.tv", "com.pptv.tv.sourcewall.LowSourceWallActivity"),
+        // PPTV settings: already has LAUNCHER, listed here so an empty/stripped launcher query
+        // still shows the tile on this firmware.
+        ComponentName("com.pptv.setting", "com.pptv.setting.root.SettingsActivity"),
     )
 
     /** Firmware apps drawn as Aerial's own tiles, by package, as in the full app. */
@@ -93,6 +100,8 @@ object AppCatalog {
         "com.tcl.appmarket2" to SystemTile.Store,
         "com.tcl.ui_mediaCenter" to SystemTile.Media,
         "com.tcl.browser" to SystemTile.Browser,
+        "com.pptv.tv" to SystemTile.Input,
+        "com.pptv.setting" to SystemTile.Settings,
     )
 
     /** Firmwares that declare the standard categories; only for system apps without a TV banner. */

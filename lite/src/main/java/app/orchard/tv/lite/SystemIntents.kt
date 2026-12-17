@@ -120,6 +120,13 @@ object SystemIntents {
      */
     fun openInputPicker(context: Context): Boolean {
         val pm = context.packageManager
+        // PPTV cv6a638 / Android 4.4.4: after its 2026 update the source app is separate and
+        // answers this action, with an exported LowSourceWallActivity. First, so the control
+        // center and the source tile open the same panel the TV's own HDMI key opens.
+        val pptv = Intent("android.intent.action.PPTV.SOURCEWALL")
+        if (runCatching { pm.resolveActivity(pptv, 0)?.activityInfo }.getOrNull()?.exported == true &&
+            runCatching { context.startActivity(pptv.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+        ) return true
         val hisense = Intent("com.hisense.tv.start_inputs").setComponent(ComponentName("com.hisense.tv.inputs", "com.hisense.tv.InputsUIService"))
         if (pm.resolveService(hisense, 0) != null) {
             val shown = runCatching { if (Build.VERSION.SDK_INT >= 26) context.startForegroundService(hisense) else context.startService(hisense) }.getOrNull() != null

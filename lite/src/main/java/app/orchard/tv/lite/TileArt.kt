@@ -28,6 +28,7 @@ enum class SystemTile(top: Long, bottom: Long, val glyph: Glyph) {
     Cast(0xFF8E8CFF, 0xFF4744D0, Glyph.Cast),
     Security(0xFF3ED97A, 0xFF138A47, Glyph.Shield),
     Browser(0xFF64D2FF, 0xFF0A7BEA, Glyph.Globe),
+    Input(0xFF8E8E93, 0xFF48484A, Glyph.Input),
     Home(0xFF7D7AFF, 0xFF3634A3, Glyph.Home);
 
     val top = top.toInt()
